@@ -1,0 +1,30 @@
+#!/usr/bin/env bash
+# ESPEJO ESTANDAR
+# GitHub Actions -> GitLab: empuja ramas y etiquetas a GitLab.
+set -euo pipefail
+
+: "${GITLAB_TOKEN:?Define GITLAB_TOKEN (secreto en GitHub)}"
+
+GITLAB_REPO="${GITLAB_REPO:-BENDER_5000/uup-dump-build-and-get-windows-iso-2026.git}"
+REMOTE_URL="${MIRROR_URL:-https://oauth2:${GITLAB_TOKEN}@gitlab.com/${GITLAB_REPO}}"
+REMOTE_NAME="gitlab-mirror"
+
+git remote remove "${REMOTE_NAME}" 2>/dev/null || true
+git remote add "${REMOTE_NAME}" "${REMOTE_URL}"
+
+if [[ "$(git rev-parse --is-shallow-repository)" == "true" ]]; then
+  git fetch --unshallow --tags origin >/dev/null 2>&1 || true
+fi
+git fetch --force --prune --tags origin >/dev/null
+
+declare -a refspecs=()
+while IFS= read -r ref; do
+  branch="${ref#refs/remotes/origin/}"
+  [[ "${branch}" == "HEAD" ]] && continue
+  refspecs+=("${ref}:refs/heads/${branch}")
+done < <(git for-each-ref --format='%(refname)' refs/remotes/origin/)
+
+(( ${#refspecs[@]} > 0 )) || { printf '[error] no se encontraron ramas en origin\n' >&2; exit 1; }
+
+git push --force --prune "${REMOTE_NAME}" "${refspecs[@]}" 'refs/tags/*:refs/tags/*'
+printf '[ok] espejo GitHub -> GitLab actualizado\n'
