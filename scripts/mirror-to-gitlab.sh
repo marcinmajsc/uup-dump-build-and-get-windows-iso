@@ -26,5 +26,5 @@ done < <(git for-each-ref --format='%(refname)' refs/remotes/origin/)
 
 (( ${#refspecs[@]} > 0 )) || { printf '[error] no se encontraron ramas en origin\n' >&2; exit 1; }
 
-git push --force --prune "${REMOTE_NAME}" "${refspecs[@]}" 'refs/tags/*:refs/tags/*'
+git -c credential.helper= push --force --prune "${REMOTE_NAME}" "${refspecs[@]}" 'refs/tags/*:refs/tags/*'
 printf '[ok] espejo GitHub -> GitLab actualizado\n'
