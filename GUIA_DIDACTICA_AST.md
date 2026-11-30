@@ -60,3 +60,9 @@ powershell uup-dump-get-windows-iso.ps1 windows-11new c:/output -architecture x6
 - **dry-run**: simulación que nun cambia nada.
 
 Pa más contestu: This creates an iso file with the latest Windows available from the Unified Update Platform (UUP)..
+
+## Apéndiz: Windows
+
+1. Instala WSL2 con `wsl --install` y trabaya dende la distro Ubuntu.
+2. Pa sincronizar espeyos dende PowerShell, define `GITLAB_TOKEN` o `GH_TOKEN` y executa’l `.ps1` correspondiente en `scripts/`.
+3. Comprueba’l resultáu con `git status` y `git ls-remote` en dambes plataformes.

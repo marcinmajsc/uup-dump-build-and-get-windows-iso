@@ -48,3 +48,17 @@ To force a manual sync, run `scripts/mirror-to-gitlab.sh` or `scripts/mirror-to-
 ## License
 
 See the `LICENSE` file in the repository.
+
+## Windows usage
+
+- **WSL2 (recommended):** run `wsl --install`, open Ubuntu and use the `.sh` scripts as on Linux.
+- **Native PowerShell:** the mirror scripts have `.ps1` versions in `scripts/`:
+
+```powershell
+$env:GITLAB_TOKEN = "your-gitlab-token"
+.\scripts\mirror-to-gitlab.ps1
+$env:GH_TOKEN = "your-github-token"
+.\scripts\mirror-to-github.ps1
+```
+
+- If the main script is Bash-only, run it from WSL or Git Bash.
