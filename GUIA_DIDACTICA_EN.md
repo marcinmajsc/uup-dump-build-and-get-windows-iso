@@ -66,3 +66,11 @@ For more context: This creates an iso file with the latest Windows available fro
 1. Install WSL2 with `wsl --install` and work from the Ubuntu distribution.
 2. To sync mirrors from PowerShell, set `GITLAB_TOKEN` or `GH_TOKEN` and run the corresponding `.ps1` in `scripts/`.
 3. Verify with `git status` and `git ls-remote` on both platforms.
+
+
+## Appendix: Android
+
+1. Install Termux from F-Droid (not Google Play) and run `pkg update && pkg install git openssh`.
+2. Clone the repository: `git clone <url> && cd <repo>`.
+3. To sync mirrors from your phone, set `GITLAB_TOKEN` or `GH_TOKEN` and run `scripts/mirror-to-gitlab.termux.sh` or `scripts/mirror-to-github.termux.sh`.
+4. Verify with `git status`, `git ls-remote` and by checking the changes on the other platform.

@@ -62,3 +62,18 @@ $env:GH_TOKEN = "el-to-token-de-github"
 ```
 
 - Si’l script principal ye solo Bash, executalu dende WSL o Git Bash.
+
+
+## Usu n'Android
+
+- **Termux (recomendáu):** instala Termux dende F-Droid y executa `pkg update && pkg install git openssh`; dempués clona’l repositoriu con `git clone <url>`.
+- **Scripts d’espeyu pa Termux:** tan en `scripts/` col sufixu `.termux.sh`:
+
+```bash
+export GITLAB_TOKEN="el-to-token-de-gitlab"
+./scripts/mirror-to-gitlab.termux.sh
+export GH_TOKEN="el-to-token-de-github"
+./scripts/mirror-to-github.termux.sh
+```
+
+- Los scripts `.sh` orixinales tamién funcionen en Termux. Si una ferramienta rique escritoriu, usa `proot-distro install ubuntu`.
