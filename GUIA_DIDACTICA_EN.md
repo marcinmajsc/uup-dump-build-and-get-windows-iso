@@ -74,3 +74,11 @@ For more context: This creates an iso file with the latest Windows available fro
 2. Clone the repository: `git clone <url> && cd <repo>`.
 3. To sync mirrors from your phone, set `GITLAB_TOKEN` or `GH_TOKEN` and run `scripts/mirror-to-gitlab.termux.sh` or `scripts/mirror-to-github.termux.sh`.
 4. Verify with `git status`, `git ls-remote` and by checking the changes on the other platform.
+
+
+## Appendix: Windows (.NET) version
+
+1. Install the .NET 10 SDK and open PowerShell in `dotnet/MirrorNet`.
+2. Publish with `dotnet publish -c Release -r win-x64 --self-contained false`.
+3. Set `GITLAB_TOKEN` or `GH_TOKEN` and run `MirrorNet.exe --to=gitlab` or `--to=github`.
+4. The program checks every `git` exit code and reports failures.

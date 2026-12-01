@@ -74,3 +74,11 @@ Para más contexto: This creates an iso file with the latest Windows available f
 2. Clona el repositorio y entra en él: `git clone <url> && cd <repo>`.
 3. Para sincronizar espejos desde el móvil, define `GITLAB_TOKEN` o `GH_TOKEN` y ejecuta `scripts/mirror-to-gitlab.termux.sh` o `scripts/mirror-to-github.termux.sh`.
 4. Verifica con `git status`, `git ls-remote` y comprobando que los cambios aparecen en la otra plataforma.
+
+
+## Apéndice: versión Windows (.NET)
+
+1. Instala el SDK de .NET 10 y abre PowerShell en `dotnet/MirrorNet`.
+2. Compila con `dotnet publish -c Release -r win-x64 --self-contained false`.
+3. Define `GITLAB_TOKEN` o `GH_TOKEN` y ejecuta `MirrorNet.exe --to=gitlab` o `--to=github`.
+4. El programa comprueba cada código de salida de `git` y avisa si falla algo.

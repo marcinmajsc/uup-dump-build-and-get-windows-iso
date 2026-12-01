@@ -77,3 +77,19 @@ export GH_TOKEN="your-github-token"
 ```
 
 - The original `.sh` scripts also work in Termux. If a tool needs a desktop environment, use `proot-distro install ubuntu`.
+
+
+## Windows (.NET) version
+
+The mirror is also implemented in C#/.NET 10 under `dotnet/MirrorNet`:
+
+```powershell
+cd dotnet\MirrorNet
+dotnet publish -c Release -r win-x64 --self-contained false
+$env:GITLAB_TOKEN = "your-gitlab-token"
+.\bin\Release\net10.0\win-x64\publish\MirrorNet.exe --to=gitlab
+$env:GH_TOKEN = "your-github-token"
+.\bin\Release\net10.0\win-x64\publish\MirrorNet.exe --to=github
+```
+
+Target repositories are preconfigured in `mirror.json`; you can also pass `--repo=owner/name.git`.

@@ -1,4 +1,3 @@
-#!/usr/bin/env bash
 # ESPEJO ESTANDAR - Termux/Android
 # Instalacion: pkg update && pkg install git openssh
 # Uso: export GITLAB_TOKEN=... && ./scripts/mirror-to-gitlab.termux.sh
