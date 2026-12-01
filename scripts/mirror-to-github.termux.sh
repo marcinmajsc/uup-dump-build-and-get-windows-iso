@@ -1,3 +1,4 @@
+#!/usr/bin/env bash
 # ESPEJO ESTANDAR - Termux/Android
 # Instalacion: pkg update && pkg install git openssh
 # Uso: export GH_TOKEN=... && ./scripts/mirror-to-github.termux.sh
